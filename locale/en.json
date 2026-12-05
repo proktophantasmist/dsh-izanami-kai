@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Izanami kai",
+    "description": "Blocks repeated calls with the same tool and identical arguments from the second attempt, and closes the turn at the limit."
+  }
+}

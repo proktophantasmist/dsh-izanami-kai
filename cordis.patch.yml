@@ -1,0 +1,6 @@
+# dsh-izanami-kai bundle patch
+#
+# 本 overlay 必须是顶层 YAML 数组（DSH 安装校验硬要求）。
+- insert:
+    - id: dsh-izanami-kai
+      name: dsh-izanami-kai

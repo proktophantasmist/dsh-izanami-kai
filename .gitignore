@@ -1,0 +1,12 @@
+# 只放行插件本身需要的文件，其他一律挡在外面
+*
+!.gitignore
+!package.json
+!index.js
+!client.js
+!cordis.patch.yml
+!README.md
+!LICENSE
+!icon.svg
+!locale/
+!locale/*.json

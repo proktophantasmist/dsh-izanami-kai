@@ -1,0 +1,43 @@
+{
+  "name": "dsh-izanami-kai",
+  "version": "1.0.0",
+  "description": "伊邪那美·解是一个 DSH 插件，用来拦下模型对同一工具、同一参数的重复调用。插件从第 2 次调用开始拒绝执行，并在重复次数到达上限时收束本轮。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "author": "proktophantasmist",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "repeat-tool-call",
+    "tool-call-loop"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}
