@@ -54,13 +54,25 @@
 
 ## 安装
 
-插件目前从源码目录安装。先把仓库克隆到本地，然后在 DSH 里调用 `plugin_manager` 的 `install_bundle`，把 `target` 指向克隆下来的目录。
+需要 DSH 0.2.2-rc.1 或更新的版本。装进 DSH，一行命令就够：
+
+```text
+dsh plugin --profile web add dsh-izanami-kai
+```
+
+也可以在本机的 DSH 里直接调 `plugin_manager` 的 `install_bundle`，把 `target` 指向包名，效果一样：
+
+```text
+install_bundle { "target": "dsh-izanami-kai" }
+```
+
+想从源码装，就先克隆仓库，再把 `target` 指向克隆下来的目录：
 
 ```text
 install_bundle { "target": "C:\\path\\to\\dsh-izanami-kai" }
 ```
 
-如果之后发布到 npm，也可以把 `target` 换成包名 `dsh-izanami-kai`。
+装好之后到「设置 → 插件 → 伊邪那美·解」里调 `repeatLimit` 和 `stopLimit`。
 
 ## 更新记录
 
@@ -78,6 +90,12 @@ install_bundle { "target": "C:\\path\\to\\dsh-izanami-kai" }
 - `index.js` 是宿主侧的实现。插件在 `tools/pre-execute` 里计数并拦截调用，在 `tools/post-execute` 里挂上待折叠标记，在下一次 `llm/stream` 之前把重复段折叠成一句话，在带收束标记的流里收掉工具调用块。用户插话时，插件在 `agent/pre-step` 里清空计链。
 - `client.js` 是浏览器侧的实现。它往 `plugins.bundle.config` 和 `settings.section` 两个位置注册设置面板，并通过官方的 `configForms` 服务读写同一份配置。
 - `Config` 是用 `schemastery` 定义的配置结构。字段需要标记 `volatile`，才能在设置页里修改。插件以本地链接的方式安装，没有自己的 `node_modules`，所以 `schemastery` 从 DSH 安装目录解析；如果解析不到，插件会退回常量默认值，功能照常运行，只是没法在界面上修改阈值。
+
+## 收录授权
+
+本仓库授权 [DSH Plugin](https://dsh-plugin.org/) 收录本项目并展示其插件信息。
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
 
 ## 许可证
 

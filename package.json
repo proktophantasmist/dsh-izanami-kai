@@ -21,6 +21,10 @@
     "LICENSE"
   ],
   "icon": "./icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/proktophantasmist/dsh-izanami-kai.git"
+  },
   "license": "MIT",
   "author": "proktophantasmist",
   "keywords": [
