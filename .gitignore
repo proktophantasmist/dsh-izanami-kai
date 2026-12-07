@@ -8,5 +8,7 @@
 !README.md
 !LICENSE
 !icon.svg
+!assets/
+!assets/*.png
 !locale/
 !locale/*.json
